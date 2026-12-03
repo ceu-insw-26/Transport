@@ -5,7 +5,7 @@
 // Cada transporte hace una ruta de tres entregas. Si se queda sin
 // combustible por el camino, recarga y lo vuelve a intentar.
 //
-// Solución hasta la nueva partida (paso 2): una solución válida, no la única.
+// Solución hasta la nueva variante (paso 3): una solución válida, no la única.
 
 public interface IMotor
 {
@@ -180,6 +180,19 @@ public class Program
     {
         Partida(1);
         Partida(2);
+
+        // Dos jugadores. Ninguna clase cambia: solo se crean dos motores.
+        // Con un Singleton (aunque tenga Reiniciar) no se puede: los dos
+        // jugadores compartirían el único motor.
+        Console.WriteLine("=== Dos jugadores ===");
+        var motorJugador1 = new MotorSalto();
+        var motorJugador2 = new MotorSalto();
+        new TransporteMagico("Nave Roja", motorJugador1).Repartir();
+        new TransporteMagico("Nave Azul", motorJugador2).Repartir();
+        new TransporteMagico("Nave Rosa", motorJugador1).Repartir();
+        new TransporteMagico("Nave Celeste", motorJugador2).Repartir();
+        Console.WriteLine($"=== Jugador 1: el motor de salto ha saltado {motorJugador1.KmSaltados} km ===");
+        Console.WriteLine($"=== Jugador 2: el motor de salto ha saltado {motorJugador2.KmSaltados} km ===");
     }
 
     static void Partida(int numero)

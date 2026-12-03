@@ -106,3 +106,38 @@
   Paquete entregado
 > Nave Beta ha recorrido 1600 km
 === Fin de la partida 2: el motor de salto ha saltado 3200 km ===
+=== Dos jugadores ===
+> Nave Roja sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Roja ha recorrido 1600 km
+> Nave Azul sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Azul ha recorrido 1600 km
+> Nave Rosa sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Rosa ha recorrido 1600 km
+> Nave Celeste sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Celeste ha recorrido 1600 km
+=== Jugador 1: el motor de salto ha saltado 3200 km ===
+=== Jugador 2: el motor de salto ha saltado 3200 km ===
