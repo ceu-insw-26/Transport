@@ -1,162 +1,138 @@
-﻿
-public interface IEngine
-{
+// Juego de gestión de una empresa de reparto, en consola.
+// Es el código del ejercicio de Factory Method, ya terminado: cada
+// transporte crea su motor con CrearMotor().
+//
+// Cada transporte hace una ruta de tres entregas. Si se queda sin
+// combustible por el camino, recarga y lo vuelve a intentar.
 
-    public bool moveVehicle(int distance);
-    public void refuel();
-}
-public class ElectricEngine: IEngine
+public interface IMotor
 {
-    int autonomy = 0;
-    public bool moveVehicle(int distance)
+    bool Mover(int km);
+    void Recargar();
+}
+
+public class MotorCombustion : IMotor
+{
+    int autonomia = 0;
+
+    public bool Mover(int km)
     {
-        if (autonomy >= distance)
+        if (autonomia < km)
         {
-            Console.Write($"Moving an electric vehicle {distance} kms");
-            Console.WriteLine();
-            autonomy = autonomy - distance;
-            return true;
-        }
-        else
-        {
-            Console.Write($"Can not move an electric vehicle {distance} kms. No battery left");
-            Console.WriteLine();
+            Console.WriteLine($"  No puede avanzar {km} km: no queda gasolina");
             return false;
-
         }
-
+        Console.WriteLine($"  Avanza {km} km con gasolina");
+        autonomia -= km;
+        return true;
     }
-    public void refuel()
+
+    public void Recargar()
     {
-        Console.Write("Recharging electricity");
-        Console.WriteLine();
-        autonomy += 300;
-        if (autonomy >= 800){
-            autonomy = 800;
-        }
-        Console.Write($"Autonomy is {autonomy} km");
-        Console.WriteLine();
+        autonomia = Math.Min(autonomia + 500, 1000);
+        Console.WriteLine($"  Echa gasolina: autonomía {autonomia} km");
     }
 }
-public class CombustionEngine : IEngine
-{
 
-    int autonomy = 0;
-    public bool moveVehicle(int distance)
+public class MotorElectrico : IMotor
+{
+    int autonomia = 0;
+
+    public bool Mover(int km)
     {
-        if (autonomy >= distance)
+        if (autonomia < km)
         {
-            Console.Write($"Moving a combustion vehicle {distance} kms");
-            Console.WriteLine();
-            autonomy = autonomy - distance;
-            return true;
-        }
-        else
-        {
-            Console.Write($"Can not move a combustion vehicle {distance} kms. No gasoline left");
-            Console.WriteLine();
+            Console.WriteLine($"  No puede avanzar {km} km: no queda batería");
             return false;
-
         }
-
+        Console.WriteLine($"  Avanza {km} km con electricidad");
+        autonomia -= km;
+        return true;
     }
-    public void refuel()
+
+    public void Recargar()
     {
-        Console.Write("Recharging gasoline");
-        Console.WriteLine();
-        autonomy += 500;
-        if (autonomy >= 1000)
+        autonomia = Math.Min(autonomia + 300, 800);
+        Console.WriteLine($"  Carga la batería: autonomía {autonomia} km");
+    }
+}
+
+public abstract class Transporte
+{
+    string nombre;
+    IMotor? motor;
+    int kmRecorridos = 0;
+
+    protected Transporte(string nombre)
+    {
+        this.nombre = nombre;
+    }
+
+    // El método factoría: cada subclase decide qué motor crea.
+    protected abstract IMotor CrearMotor();
+
+    // El motor se crea la primera vez que hace falta, y no en el
+    // constructor. Así una subclase puede usar sus propios campos en
+    // CrearMotor(): cuando se ejecuta el constructor de Transporte, el de la
+    // subclase todavía no ha empezado y sus campos aún no tienen valor.
+    IMotor Motor
+    {
+        get
         {
-            autonomy = 1000;
+            if (motor == null)
+            {
+                motor = CrearMotor();
+            }
+            return motor;
         }
-        Console.Write($"Autonomy is {autonomy} km");
-        Console.WriteLine();
-
-    }
-}
-
-public class Transport
-{
-    int DistanceMoved { get; set; } = 0;
-
-    public String Name { get; set; }
-
-    IEngine Engine { get; set; }
-
-    public virtual IEngine CreateEngine()
-    {
-        return new CombustionEngine();
     }
 
-    public Transport(String name)
+    void Mover(int km)
     {
-        Name = name;
-        Engine = CreateEngine();
-    }
-
-    public void Move(int distance)
-    {
-        bool CouldMove = Engine.moveVehicle(distance);
-        
-        while (!CouldMove) {
-          
-            Engine.refuel();
-            CouldMove = Engine.moveVehicle(distance);
+        while (!Motor.Mover(km))
+        {
+            Motor.Recargar();
         }
-        DistanceMoved += distance;
+        kmRecorridos += km;
     }
-    public void Deliver() { 
-  
-        Move(300);
-        Console.WriteLine("Package delivered");
-        Console.WriteLine();
-        Move(500);
-        Console.WriteLine("Package delivered");
-        Console.WriteLine();
-        Move(800);
-        Console.WriteLine("Package delivered");
-        Console.WriteLine();
-        Console.WriteLine($"Total of {DistanceMoved} km driven by {Name}");
-        Console.WriteLine();
 
+    public void Repartir()
+    {
+        Console.WriteLine($"> {nombre} sale a repartir");
+        foreach (int km in new[] { 300, 500, 800 })
+        {
+            Mover(km);
+            Console.WriteLine("  Paquete entregado");
+        }
+        Console.WriteLine($"> {nombre} ha recorrido {kmRecorridos} km");
     }
-    
-
 }
 
-public class CombustionTransport: Transport
+public class TransporteCombustion : Transporte
 {
-    public CombustionTransport(string name) : base(name)
-    {
-    }
+    public TransporteCombustion(string nombre) : base(nombre) { }
 
-    public override IEngine CreateEngine()
+    protected override IMotor CrearMotor()
     {
-        return new CombustionEngine();
+        return new MotorCombustion();
     }
-
 }
 
-public class ElectricTransport : Transport
+public class TransporteElectrico : Transporte
 {
-    public ElectricTransport(string name) : base(name)
-    {
-    }
+    public TransporteElectrico(string nombre) : base(nombre) { }
 
-    public override IEngine CreateEngine()
+    protected override IMotor CrearMotor()
     {
-        return new ElectricEngine();
+        return new MotorElectrico();
     }
-
 }
 
 public class Program
 {
     public static void Main(string[] args)
     {
-        Transport t1 = new ElectricTransport("BMW i8");
-        Transport t2 = new CombustionTransport("Mazda RX-8");
-        t1.Deliver();
-        t2.Deliver();
+        new TransporteCombustion("Tractor Amarillo").Repartir();
+        new TransporteElectrico("Furgoneta Verde").Repartir();
     }
 }

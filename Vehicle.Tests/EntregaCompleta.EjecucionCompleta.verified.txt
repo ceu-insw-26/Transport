@@ -1,52 +1,36 @@
-﻿Can not move an electric vehicle 300 kms. No battery left
-Recharging electricity
-Autonomy is 300 km
-Moving an electric vehicle 300 kms
-Package delivered
-
-Can not move an electric vehicle 500 kms. No battery left
-Recharging electricity
-Autonomy is 300 km
-Can not move an electric vehicle 500 kms. No battery left
-Recharging electricity
-Autonomy is 600 km
-Moving an electric vehicle 500 kms
-Package delivered
-
-Can not move an electric vehicle 800 kms. No battery left
-Recharging electricity
-Autonomy is 400 km
-Can not move an electric vehicle 800 kms. No battery left
-Recharging electricity
-Autonomy is 700 km
-Can not move an electric vehicle 800 kms. No battery left
-Recharging electricity
-Autonomy is 800 km
-Moving an electric vehicle 800 kms
-Package delivered
-
-Total of 1600 km driven by BMW i8
-
-Can not move a combustion vehicle 300 kms. No gasoline left
-Recharging gasoline
-Autonomy is 500 km
-Moving a combustion vehicle 300 kms
-Package delivered
-
-Can not move a combustion vehicle 500 kms. No gasoline left
-Recharging gasoline
-Autonomy is 700 km
-Moving a combustion vehicle 500 kms
-Package delivered
-
-Can not move a combustion vehicle 800 kms. No gasoline left
-Recharging gasoline
-Autonomy is 700 km
-Can not move a combustion vehicle 800 kms. No gasoline left
-Recharging gasoline
-Autonomy is 1000 km
-Moving a combustion vehicle 800 kms
-Package delivered
-
-Total of 1600 km driven by Mazda RX-8
-
+﻿> Tractor Amarillo sale a repartir
+  No puede avanzar 300 km: no queda gasolina
+  Echa gasolina: autonomía 500 km
+  Avanza 300 km con gasolina
+  Paquete entregado
+  No puede avanzar 500 km: no queda gasolina
+  Echa gasolina: autonomía 700 km
+  Avanza 500 km con gasolina
+  Paquete entregado
+  No puede avanzar 800 km: no queda gasolina
+  Echa gasolina: autonomía 700 km
+  No puede avanzar 800 km: no queda gasolina
+  Echa gasolina: autonomía 1000 km
+  Avanza 800 km con gasolina
+  Paquete entregado
+> Tractor Amarillo ha recorrido 1600 km
+> Furgoneta Verde sale a repartir
+  No puede avanzar 300 km: no queda batería
+  Carga la batería: autonomía 300 km
+  Avanza 300 km con electricidad
+  Paquete entregado
+  No puede avanzar 500 km: no queda batería
+  Carga la batería: autonomía 300 km
+  No puede avanzar 500 km: no queda batería
+  Carga la batería: autonomía 600 km
+  Avanza 500 km con electricidad
+  Paquete entregado
+  No puede avanzar 800 km: no queda batería
+  Carga la batería: autonomía 400 km
+  No puede avanzar 800 km: no queda batería
+  Carga la batería: autonomía 700 km
+  No puede avanzar 800 km: no queda batería
+  Carga la batería: autonomía 800 km
+  Avanza 800 km con electricidad
+  Paquete entregado
+> Furgoneta Verde ha recorrido 1600 km
