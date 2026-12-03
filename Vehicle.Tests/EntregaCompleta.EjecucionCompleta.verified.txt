@@ -1,37 +1,37 @@
 ﻿=== Partida 1 ===
 > Tractor Amarillo sale a repartir
   No puede avanzar 300 km: no queda gasolina
-  Echa gasolina: autonomía 500 km
+  Echa gasolina: autonomía 500 km (60 €)
   Avanza 300 km con gasolina
   Paquete entregado
   No puede avanzar 500 km: no queda gasolina
-  Echa gasolina: autonomía 700 km
+  Echa gasolina: autonomía 700 km (60 €)
   Avanza 500 km con gasolina
   Paquete entregado
   No puede avanzar 800 km: no queda gasolina
-  Echa gasolina: autonomía 700 km
+  Echa gasolina: autonomía 700 km (60 €)
   No puede avanzar 800 km: no queda gasolina
-  Echa gasolina: autonomía 1000 km
+  Echa gasolina: autonomía 1000 km (60 €)
   Avanza 800 km con gasolina
   Paquete entregado
 > Tractor Amarillo ha recorrido 1600 km
 > Furgoneta Verde sale a repartir
   No puede avanzar 300 km: no queda batería
-  Carga la batería: autonomía 300 km
+  Carga la batería: autonomía 300 km (20 €)
   Avanza 300 km con electricidad
   Paquete entregado
   No puede avanzar 500 km: no queda batería
-  Carga la batería: autonomía 300 km
+  Carga la batería: autonomía 300 km (20 €)
   No puede avanzar 500 km: no queda batería
-  Carga la batería: autonomía 600 km
+  Carga la batería: autonomía 600 km (20 €)
   Avanza 500 km con electricidad
   Paquete entregado
   No puede avanzar 800 km: no queda batería
-  Carga la batería: autonomía 400 km
+  Carga la batería: autonomía 400 km (20 €)
   No puede avanzar 800 km: no queda batería
-  Carga la batería: autonomía 700 km
+  Carga la batería: autonomía 700 km (20 €)
   No puede avanzar 800 km: no queda batería
-  Carga la batería: autonomía 800 km
+  Carga la batería: autonomía 800 km (20 €)
   Avanza 800 km con electricidad
   Paquete entregado
 > Furgoneta Verde ha recorrido 1600 km
@@ -52,40 +52,41 @@
   Paquete entregado
 > Nave Beta ha recorrido 1600 km
 === Fin de la partida 1: el motor de salto ha saltado 3200 km ===
+=== Gasto en combustible: 360 € ===
 === Partida 2 ===
 > Tractor Amarillo sale a repartir
   No puede avanzar 300 km: no queda gasolina
-  Echa gasolina: autonomía 500 km
+  Echa gasolina: autonomía 500 km (60 €)
   Avanza 300 km con gasolina
   Paquete entregado
   No puede avanzar 500 km: no queda gasolina
-  Echa gasolina: autonomía 700 km
+  Echa gasolina: autonomía 700 km (60 €)
   Avanza 500 km con gasolina
   Paquete entregado
   No puede avanzar 800 km: no queda gasolina
-  Echa gasolina: autonomía 700 km
+  Echa gasolina: autonomía 700 km (60 €)
   No puede avanzar 800 km: no queda gasolina
-  Echa gasolina: autonomía 1000 km
+  Echa gasolina: autonomía 1000 km (60 €)
   Avanza 800 km con gasolina
   Paquete entregado
 > Tractor Amarillo ha recorrido 1600 km
 > Furgoneta Verde sale a repartir
   No puede avanzar 300 km: no queda batería
-  Carga la batería: autonomía 300 km
+  Carga la batería: autonomía 300 km (20 €)
   Avanza 300 km con electricidad
   Paquete entregado
   No puede avanzar 500 km: no queda batería
-  Carga la batería: autonomía 300 km
+  Carga la batería: autonomía 300 km (20 €)
   No puede avanzar 500 km: no queda batería
-  Carga la batería: autonomía 600 km
+  Carga la batería: autonomía 600 km (20 €)
   Avanza 500 km con electricidad
   Paquete entregado
   No puede avanzar 800 km: no queda batería
-  Carga la batería: autonomía 400 km
+  Carga la batería: autonomía 400 km (20 €)
   No puede avanzar 800 km: no queda batería
-  Carga la batería: autonomía 700 km
+  Carga la batería: autonomía 700 km (20 €)
   No puede avanzar 800 km: no queda batería
-  Carga la batería: autonomía 800 km
+  Carga la batería: autonomía 800 km (20 €)
   Avanza 800 km con electricidad
   Paquete entregado
 > Furgoneta Verde ha recorrido 1600 km
@@ -106,6 +107,7 @@
   Paquete entregado
 > Nave Beta ha recorrido 1600 km
 === Fin de la partida 2: el motor de salto ha saltado 3200 km ===
+=== Gasto en combustible: 360 € ===
 === Dos jugadores ===
 > Nave Roja sale a repartir
   Salta 300 km a través de otra dimensión

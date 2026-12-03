@@ -5,16 +5,26 @@
 // Cada transporte hace una ruta de tres entregas. Si se queda sin
 // combustible por el camino, recarga y lo vuelve a intentar.
 //
-// Solución hasta la nueva variante (paso 3): una solución válida, no la única.
+// Solución completa (hasta el avanzado): una solución válida, no la única.
+//
+// Avanzado: no hay ninguna clase global. Cada precio es una constante dentro
+// de su motor: es un dato que no cambia, así que no hay nada que compartir
+// ni que reiniciar (si fuera global, tampoco pasaría nada malo). Lo gastado
+// sí cambia: lo cuenta cada transporte, y cada partida suma lo de los suyos.
+// Una Caja.Instancia global tendría el mismo problema que el motor de salto
+// del paso 1: la partida 2 empezaría con el gasto de la partida 1.
 
 public interface IMotor
 {
     bool Mover(int km);
-    void Recargar();
+
+    // Devuelve lo que ha costado la recarga, en euros.
+    int Recargar();
 }
 
 public class MotorCombustion : IMotor
 {
+    const int PrecioRecarga = 60;
     int autonomia = 0;
 
     public bool Mover(int km)
@@ -29,15 +39,17 @@ public class MotorCombustion : IMotor
         return true;
     }
 
-    public void Recargar()
+    public int Recargar()
     {
         autonomia = Math.Min(autonomia + 500, 1000);
-        Console.WriteLine($"  Echa gasolina: autonomía {autonomia} km");
+        Console.WriteLine($"  Echa gasolina: autonomía {autonomia} km ({PrecioRecarga} €)");
+        return PrecioRecarga;
     }
 }
 
 public class MotorElectrico : IMotor
 {
+    const int PrecioRecarga = 20;
     int autonomia = 0;
 
     public bool Mover(int km)
@@ -52,10 +64,11 @@ public class MotorElectrico : IMotor
         return true;
     }
 
-    public void Recargar()
+    public int Recargar()
     {
         autonomia = Math.Min(autonomia + 300, 800);
-        Console.WriteLine($"  Carga la batería: autonomía {autonomia} km");
+        Console.WriteLine($"  Carga la batería: autonomía {autonomia} km ({PrecioRecarga} €)");
+        return PrecioRecarga;
     }
 }
 
@@ -80,9 +93,10 @@ public class MotorSalto : IMotor
         return true;
     }
 
-    public void Recargar()
+    public int Recargar()
     {
         Console.WriteLine("  El motor de salto no necesita recargar");
+        return 0;
     }
 }
 
@@ -91,6 +105,9 @@ public abstract class Transporte
     string nombre;
     IMotor? motor;
     int kmRecorridos = 0;
+    int gasto = 0;
+
+    public int Gasto => gasto;
 
     protected Transporte(string nombre)
     {
@@ -120,7 +137,7 @@ public abstract class Transporte
     {
         while (!Motor.Mover(km))
         {
-            Motor.Recargar();
+            gasto += Motor.Recargar();
         }
         kmRecorridos += km;
     }
@@ -200,10 +217,20 @@ public class Program
         Console.WriteLine($"=== Partida {numero} ===");
         // Un universo nuevo, con su motor de salto.
         var motorSalto = new MotorSalto();
-        new TransporteCombustion("Tractor Amarillo").Repartir();
-        new TransporteElectrico("Furgoneta Verde").Repartir();
-        new TransporteMagico("Nave Alfa", motorSalto).Repartir();
-        new TransporteMagico("Nave Beta", motorSalto).Repartir();
+        var transportes = new List<Transporte>
+        {
+            new TransporteCombustion("Tractor Amarillo"),
+            new TransporteElectrico("Furgoneta Verde"),
+            new TransporteMagico("Nave Alfa", motorSalto),
+            new TransporteMagico("Nave Beta", motorSalto),
+        };
+        int gasto = 0;
+        foreach (var transporte in transportes)
+        {
+            transporte.Repartir();
+            gasto += transporte.Gasto;
+        }
         Console.WriteLine($"=== Fin de la partida {numero}: el motor de salto ha saltado {motorSalto.KmSaltados} km ===");
+        Console.WriteLine($"=== Gasto en combustible: {gasto} € ===");
     }
 }
