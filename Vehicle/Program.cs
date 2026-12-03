@@ -4,6 +4,8 @@
 //
 // Cada transporte hace una ruta de tres entregas. Si se queda sin
 // combustible por el camino, recarga y lo vuelve a intentar.
+//
+// Solución del paso 1: una solución válida, no la única.
 
 public interface IMotor
 {
@@ -54,6 +56,43 @@ public class MotorElectrico : IMotor
     {
         autonomia = Math.Min(autonomia + 300, 800);
         Console.WriteLine($"  Carga la batería: autonomía {autonomia} km");
+    }
+}
+
+public class MotorSalto : IMotor
+{
+    static MotorSalto? instancia;
+
+    // Privado: nadie de fuera puede hacer new MotorSalto().
+    private MotorSalto()
+    {
+        Console.WriteLine("  * Se enciende el motor de salto");
+    }
+
+    // La única manera de conseguir el motor. Lo crea la primera vez que
+    // alguien lo pide (inicialización perezosa) y desde entonces devuelve
+    // siempre el mismo.
+    public static MotorSalto Instancia
+    {
+        get
+        {
+            if (instancia == null)
+            {
+                instancia = new MotorSalto();
+            }
+            return instancia;
+        }
+    }
+
+    public bool Mover(int km)
+    {
+        Console.WriteLine($"  Salta {km} km a través de otra dimensión");
+        return true;
+    }
+
+    public void Recargar()
+    {
+        Console.WriteLine("  El motor de salto no necesita recargar");
     }
 }
 
@@ -128,11 +167,23 @@ public class TransporteElectrico : Transporte
     }
 }
 
+public class TransporteMagico : Transporte
+{
+    public TransporteMagico(string nombre) : base(nombre) { }
+
+    protected override IMotor CrearMotor()
+    {
+        return MotorSalto.Instancia;
+    }
+}
+
 public class Program
 {
     public static void Main(string[] args)
     {
         new TransporteCombustion("Tractor Amarillo").Repartir();
         new TransporteElectrico("Furgoneta Verde").Repartir();
+        new TransporteMagico("Nave Alfa").Repartir();
+        new TransporteMagico("Nave Beta").Repartir();
     }
 }

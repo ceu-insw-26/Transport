@@ -34,3 +34,20 @@
   Avanza 800 km con electricidad
   Paquete entregado
 > Furgoneta Verde ha recorrido 1600 km
+> Nave Alfa sale a repartir
+  * Se enciende el motor de salto
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Alfa ha recorrido 1600 km
+> Nave Beta sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Beta ha recorrido 1600 km
