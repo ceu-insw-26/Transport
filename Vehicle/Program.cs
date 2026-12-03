@@ -5,7 +5,7 @@
 // Cada transporte hace una ruta de tres entregas. Si se queda sin
 // combustible por el camino, recarga y lo vuelve a intentar.
 //
-// Solución del paso 1: una solución válida, no la única.
+// Solución hasta la nueva partida (paso 2): una solución válida, no la única.
 
 public interface IMotor
 {
@@ -59,34 +59,24 @@ public class MotorElectrico : IMotor
     }
 }
 
+// Ya no es un Singleton. El constructor es público y no hay Instancia:
+// cada partida crea su motor de salto y se lo da a sus transportes mágicos.
+// Que haya uno solo por partida lo garantiza Partida, que es quien lo crea.
+//
+// Otra opción que también da esta salida: dejar el Singleton y añadir un
+// método estático Reiniciar() que borra la instancia, y llamarlo al empezar
+// cada partida. Funciona, pero cada partida nueva tiene que acordarse de
+// llamarlo, y sigue habiendo un solo motor para todo el programa.
 public class MotorSalto : IMotor
 {
-    static MotorSalto? instancia;
+    int kmSaltados = 0;
 
-    // Privado: nadie de fuera puede hacer new MotorSalto().
-    private MotorSalto()
-    {
-        Console.WriteLine("  * Se enciende el motor de salto");
-    }
-
-    // La única manera de conseguir el motor. Lo crea la primera vez que
-    // alguien lo pide (inicialización perezosa) y desde entonces devuelve
-    // siempre el mismo.
-    public static MotorSalto Instancia
-    {
-        get
-        {
-            if (instancia == null)
-            {
-                instancia = new MotorSalto();
-            }
-            return instancia;
-        }
-    }
+    public int KmSaltados => kmSaltados;
 
     public bool Mover(int km)
     {
         Console.WriteLine($"  Salta {km} km a través de otra dimensión");
+        kmSaltados += km;
         return true;
     }
 
@@ -167,13 +157,20 @@ public class TransporteElectrico : Transporte
     }
 }
 
+// Recibe el motor en el constructor. Ahora se ve en su firma que necesita
+// un motor de salto: ya no es una dependencia escondida.
 public class TransporteMagico : Transporte
 {
-    public TransporteMagico(string nombre) : base(nombre) { }
+    MotorSalto motorSalto;
+
+    public TransporteMagico(string nombre, MotorSalto motorSalto) : base(nombre)
+    {
+        this.motorSalto = motorSalto;
+    }
 
     protected override IMotor CrearMotor()
     {
-        return MotorSalto.Instancia;
+        return motorSalto;
     }
 }
 
@@ -181,9 +178,19 @@ public class Program
 {
     public static void Main(string[] args)
     {
+        Partida(1);
+        Partida(2);
+    }
+
+    static void Partida(int numero)
+    {
+        Console.WriteLine($"=== Partida {numero} ===");
+        // Un universo nuevo, con su motor de salto.
+        var motorSalto = new MotorSalto();
         new TransporteCombustion("Tractor Amarillo").Repartir();
         new TransporteElectrico("Furgoneta Verde").Repartir();
-        new TransporteMagico("Nave Alfa").Repartir();
-        new TransporteMagico("Nave Beta").Repartir();
+        new TransporteMagico("Nave Alfa", motorSalto).Repartir();
+        new TransporteMagico("Nave Beta", motorSalto).Repartir();
+        Console.WriteLine($"=== Fin de la partida {numero}: el motor de salto ha saltado {motorSalto.KmSaltados} km ===");
     }
 }

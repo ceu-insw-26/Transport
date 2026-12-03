@@ -1,4 +1,5 @@
-﻿> Tractor Amarillo sale a repartir
+﻿=== Partida 1 ===
+> Tractor Amarillo sale a repartir
   No puede avanzar 300 km: no queda gasolina
   Echa gasolina: autonomía 500 km
   Avanza 300 km con gasolina
@@ -35,7 +36,6 @@
   Paquete entregado
 > Furgoneta Verde ha recorrido 1600 km
 > Nave Alfa sale a repartir
-  * Se enciende el motor de salto
   Salta 300 km a través de otra dimensión
   Paquete entregado
   Salta 500 km a través de otra dimensión
@@ -51,3 +51,58 @@
   Salta 800 km a través de otra dimensión
   Paquete entregado
 > Nave Beta ha recorrido 1600 km
+=== Fin de la partida 1: el motor de salto ha saltado 3200 km ===
+=== Partida 2 ===
+> Tractor Amarillo sale a repartir
+  No puede avanzar 300 km: no queda gasolina
+  Echa gasolina: autonomía 500 km
+  Avanza 300 km con gasolina
+  Paquete entregado
+  No puede avanzar 500 km: no queda gasolina
+  Echa gasolina: autonomía 700 km
+  Avanza 500 km con gasolina
+  Paquete entregado
+  No puede avanzar 800 km: no queda gasolina
+  Echa gasolina: autonomía 700 km
+  No puede avanzar 800 km: no queda gasolina
+  Echa gasolina: autonomía 1000 km
+  Avanza 800 km con gasolina
+  Paquete entregado
+> Tractor Amarillo ha recorrido 1600 km
+> Furgoneta Verde sale a repartir
+  No puede avanzar 300 km: no queda batería
+  Carga la batería: autonomía 300 km
+  Avanza 300 km con electricidad
+  Paquete entregado
+  No puede avanzar 500 km: no queda batería
+  Carga la batería: autonomía 300 km
+  No puede avanzar 500 km: no queda batería
+  Carga la batería: autonomía 600 km
+  Avanza 500 km con electricidad
+  Paquete entregado
+  No puede avanzar 800 km: no queda batería
+  Carga la batería: autonomía 400 km
+  No puede avanzar 800 km: no queda batería
+  Carga la batería: autonomía 700 km
+  No puede avanzar 800 km: no queda batería
+  Carga la batería: autonomía 800 km
+  Avanza 800 km con electricidad
+  Paquete entregado
+> Furgoneta Verde ha recorrido 1600 km
+> Nave Alfa sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Alfa ha recorrido 1600 km
+> Nave Beta sale a repartir
+  Salta 300 km a través de otra dimensión
+  Paquete entregado
+  Salta 500 km a través de otra dimensión
+  Paquete entregado
+  Salta 800 km a través de otra dimensión
+  Paquete entregado
+> Nave Beta ha recorrido 1600 km
+=== Fin de la partida 2: el motor de salto ha saltado 3200 km ===
